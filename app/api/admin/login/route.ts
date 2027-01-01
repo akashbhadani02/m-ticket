@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {setAdminCookie} from "@/lib/auth";export async function POST(req:Request){const {pin}=await req.json();if(!process.env.ADMIN_PIN||pin!==process.env.ADMIN_PIN)return NextResponse.json({error:"Invalid PIN"},{status:401});setAdminCookie();return NextResponse.json({ok:true})}
